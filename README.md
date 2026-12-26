@@ -21,3 +21,14 @@ This settles the $K_{2,3}$ case of [Erdős problem #811](problems/erdos/811/). T
 | [Erdős #811](problems/erdos/811/) | [Rainbow $K_{2,3}$ in balanced six-colourings](problems/erdos/811/results/rainbow-k23/) | Lean verified · Draft |
 
 [Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md)
+
+## Licensing
+
+These grants apply only to the original material listed below and only to the extent that the rights holders can license it. Paths below are relative to the [rainbow $K_{2,3}$ result](problems/erdos/811/results/rainbow-k23/).
+
+| Material | License |
+| --- | --- |
+| Original code in all `.lean` files under [lean/](problems/erdos/811/results/rainbow-k23/lean/) and [paper/check.py](problems/erdos/811/results/rainbow-k23/paper/check.py) | [MIT](LICENSES/MIT.txt) |
+| Original manuscript by Max Friedman, *The sharp threshold for rainbow $K_{2,3}$ in balanced six-colourings*, in [LaTeX](problems/erdos/811/results/rainbow-k23/paper/main.tex) and [PDF](problems/erdos/811/results/rainbow-k23/paper/main.pdf) | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) |
+
+Third-party material retains its own terms, including any third-party content embedded in a covered file. Neither grant extends to other material, including certificate data, documentation, templates, build metadata or social preview assets. If the origin or scope of a particular item is unclear, confirm its terms with the relevant rights holder before relying on either license.
