@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,62,90}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The sharp threshold for rainbow K(2,3) in balanced six-colourings},pdfauthor={Max Friedman}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Rainbow bicliques in balanced six-colourings}\fancyhead[R]{\small Max Friedman}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\K}{K_{2,3}}
+\newcommand{\D}{\mathcal D}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries The sharp threshold for rainbow $\K$\\ in balanced six-colourings}
+\author{Max Friedman}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every vertex of a complete graph has precisely $t$ neighbours in each of six colours. We prove that the graph contains a rainbow $K_{2,3}$ whenever $t\ge6$. The affine plane of order five gives an obstruction at $t=4$, and odd $t$ are impossible. This determines the sharp admissible threshold and improves the unrestricted sufficient bound of 1048. The proof compares the colour distributions at two vertices. A small trace forces a partition into two triples, while incompatible partitions force a common directed colour transition. We combine these constraints with a weighted clique bound. Five fixed levels of agreement suffice for all $t\ge42$. The finite certificates and the passage to arbitrary orders are formalized in Lean 4.
+\end{abstract}
+
+\section{Introduction}
+A six-colouring of the edges of a complete graph is \emph{balanced} if each vertex sees each colour equally often. Write $t$ for this common degree, so the order is $n=6t+1$. A subgraph is rainbow if its edges have distinct colours. The question of Erd\H{o}s and Tuza asks which $m$-edge graphs occur as rainbow subgraphs in every sufficiently large completely balanced $m$-colouring \cite{problem,AC}. Here we determine the threshold for one such graph.
+
+\begin{theorem}\label{main}
+Every balanced six-colouring of $K_{6t+1}$ with $t\ge6$ contains a rainbow $\K$. There exists a balanced six-colouring of $K_{25}$ with no rainbow $\K$.
+\end{theorem}
+
+Since each colour is a regular graph of odd order, $t$ is even. Thus the first forced order above the obstruction is $37$. For sharpness take the points of $\mathbb F_5^2$ and colour each pair by the direction of its line \cite{prior}. Each of the six directions gives four neighbours. Fix two vertices, called \emph{poles}. A third vertex on their line gives two equal colours. A vertex off their line uses neither edge in the direction of that line. Three off-line vertices would therefore have to supply six distinct colours from a set of five.
+
+The unrestricted eventual result is due to 6l5uar \cite{prior}, whose six-colour theorem assumes $t\ge1048$. QingCaiA \cite{six} proved the sharp bound under a condition on neighbourhoods in every union of three colours. In particular, that result covers colour-preserving vertex-transitive inputs. We allow coincident neighbourhoods. We use the two-pole matching obstruction and support analysis of \cite{prior} and the corrected four-walk calculation also found in \cite{six}. The issue here is to control pairs that agree after the six colours are merged into two classes of three. We count how such partitions can coexist at a vertex and how much they cost at the other ends of paths of length two.
+
+\paragraph{Organization.}
+Sections~\ref{energy}--\ref{levels} give the structural inequalities and state the finite certificate tests. Section~\ref{uniform} proves the uniform estimate. Section~\ref{small} gives the exceptional degrees and the extra inequalities needed there. The final section identifies the machine-checked statements and data. All decimals denote exact rationals. We use $[P]$ for the indicator of a proposition $P$, and $\EE$ for the mean over ordered distinct pairs.
+
+\section{A comparison at two poles}\label{energy}
+Assume throughout the upper-bound proof that there is no rainbow $\K$. Label the colours $0,\ldots,5$. For poles $x\ne y$ let $R_{ij}$ count the vertices $z\notin\{x,y\}$ with colours $xz=i$, $yz=j$. Put
+\[
+ c=\operatorname{col}(xy),\quad M=R+e_ce_c^\top,\quad N=M/t,\quad
+ k=\tr M,\quad a=k/t,\quad d=(1-a)_+.
+\]
+The augmentation makes $N$ doubly stochastic. A pair is \emph{low} if $k<t$.
+All matrix norms below are Frobenius norms.
+
+\begin{lemma}\label{norm}
+For every pair,
+\[
+ V=\norm N^2-2-(a-2)^2/4\ge0.
+\]
+On a low pair the colours have a unique unordered partition into triples such that $M$ is supported on the two diagonal blocks.
+\end{lemma}
+\begin{proof}
+Join $i\ne j$ if $M_{ij}+M_{ji}>0$. A perfect matching would be realized by three distinct vertices, a contradiction. By Tutte's matching criterion \cite{tutte}, deleting some $s\le2$ vertices leaves at least $s+2$ odd components. Completing these components and making the deleted vertices universal gives, up to containment, the following four possibilities. In the table, $R_0$ denotes the resulting support with loops. The symbol $+$ denotes disjoint union and $\vee$ denotes graph join.
+\[
+\begin{array}{c|c}
+\text{support before adding loops}&\text{potential }p\text{ on successive parts}\\ \hline
+ K_3+K_3&1/6,\ 1/6\\
+ K_5+K_1&1/10,\ 1/2\\
+ K_1\vee(K_3+2K_1)&0,\ 1/9,\ 1/3\\
+ K_2\vee(4K_1)&0,\ 1/4
+\end{array}
+\]
+In the last two cases the isolated vertices left after deletion send at most $s$ units to the deleted columns, forcing trace at least one. The singleton in the second case also forces trace at least one. Two different triple partitions would have a singleton intersection, again forcing a diagonal unit.
+
+Set $A_{ij}=(p_i+p_j)[ij\in R_0]$. In each row of the table $\sum p_i=1$ and direct summation gives $\norm{I-A}^2\le4$. The margins give $\langle A,N\rangle=2=\tr A$. Hence
+$(6-a)^2=\langle I-N,I-A\rangle^2\le4(6-2a+\norm N^2)$,
+as required.
+\end{proof}
+
+\begin{lemma}\label{identity}
+We have $\EE a=1$ and
+\[
+ \EE(a^2-\norm N^2)=-5/t+(2/t)\EE(a-N_{cc}).
+\]
+\end{lemma}
+\begin{proof}
+Count equal-colour ordered pairs of edges at each vertex. The average raw trace is $6t(t-1)/(n-1)=t-1$. In the sums of $(\tr R)^2$ and $\norm R^2$, the terms on four distinct vertices correspond by interchanging the two middle roles in the array of poles and common neighbours. Explicitly, the equalities $xz=yz$ and $xw=yw$ of colours become $zx=zy$ and $wx=wy$ with poles $z,w$. When $z=w$, the mean difference is $(t-1)-(6t-1)=-5t$. Adding the diagonal unit changes the difference by $2(k-M_{cc})$. Divide by $t^2$.
+\end{proof}
+
+For a parameter $\lambda\ge0$ put
+\begin{align*}
+ g(d)&=(3.75+\lambda-2/t)d+.75d^2,\\
+ C&=V+\begin{cases}
+ 2(a-N_{cc})/t,&a<1,\\
+ (a-1)(.75(6-a)+\lambda)+2(1-N_{cc})/t,&a\ge1.
+ \end{cases}
+\end{align*}
+Thus $C\ge0$. Expanding the two cases in Lemma~\ref{identity} and using $\EE(a-1)=0$ gives the exact identity
+\begin{equation}\label{balance}
+ 5/4-5/t=\EE\{g(d)-C\}.
+\end{equation}
+
+\section{Constraints on several poles}\label{several}
+For a partition into triples, call two vertices twins if their edges to every third vertex lie on the same side of the partition. This is an equivalence relation. On a triple of vertices transitivity follows because the two given twin relations force all three edges onto the same side. Each class is homogeneous in the resulting two-colouring.
+
+\begin{lemma}\label{class}
+The maximum size of a twin class is at most $L=1+3t/2$. For $t=6,8,10,12,14$ we may take $L=8,10,13,15,18$, respectively.
+\end{lemma}
+\begin{proof}
+For any fixed partition, at most $4t$ common neighbours of two poles give colours on opposite sides. Indeed the support across the cut has matching number at most two, hence a vertex cover of size at most two by the bipartite matching theorem. Each covering colour accounts for at most $2t$ entries, counting both directions. For a fixed pole the total number of disagreements over all partners is $18t^2$ by balance. A class of size $m$ therefore satisfies $18t^2\le4t(n-m)$.
+
+If $m>t$, take the side containing all internal edges. There are $3t+1-m$ external partners joined to the class on this side. For each, the two poles have $3t-1$ common-column positions each on this side, with at least $m-1$ in common. Their disagreement count is at most $2(3t-m)$. Hence
+\[
+ 18t^2\le4t(n-m)-2(3t+1-m)(m-t).
+\]
+Testing the integers up to the first bound gives the stated refinements.
+\end{proof}
+
+\subsection{A finite column calculation}
+We give the verification rules for the structural certificates. This also specifies precisely which parts of the proof use computation. A column at three poles $x,y,z$ is the triple $(p,q,r)$ of their colours to an outside vertex. For a prescribed split on $xy$ require $p,q$ to be on the same side, and impose the corresponding tests on the other prescribed pairs. If a pair is only known to avoid a perfect matching, allow the two entries to coincide or to form an edge in one of the 91 labelled supports of Lemma~\ref{norm}.
+
+Two outside columns cannot have complementary sets of three distinct colours. Otherwise the outside vertices are poles of a rainbow copy. For each of the ten unordered partitions into triples, if both sides still occur as colour sets, branch into two cases, deleting all columns of one side or of the other. This covers every possible input. For the internal colours $xy=p,xz=q,yz=r$ require the reversed triple $(r,q,p)$ to pass the original pair tests, before deletions.
+
+A row of weights $X,Y,Z$ on colours has total $m=\sum_i(X_i+Y_i+Z_i)$. Write
+\[
+ B(p,q,r)=X_p+X_q+Y_p+Y_r+Z_q+Z_r.
+\]
+Balance makes the sum of $X_p+Y_q+Z_r$ over outside columns, plus $B$ on the internal colours, exactly $tm$. We will repeatedly use this accounting rule.
+
+\begin{lemma}\label{poles}
+For three low pairs on $x,y,z$ one has
+\[
+ k_{xy}+k_{xz}+k_{yz}\ge2t+2.
+\]
+The low graph has no clique on five vertices. If $xy,xz$ have the same split, even without assuming $yz$ low, the sum above is at least $3t+1$.
+\end{lemma}
+\begin{proof}
+For the last assertion all three vertices are twins for that split. Each outside column is confined to one side, with at least $3t-2$ columns on each side. On one side every column must repeat a colour, by complementarity. Add the three augmentation units.
+
+For the general triangle calculation write $e(p,q,r)=[p=q]+[p=r]+[q=r]$. For each of the 6680 branches on three prescribed splits the certificate gives $s>0$, $m\ge2s$, and verifies
+\begin{align*}
+ X_p+Y_q+Z_r&\le s e(p,q,r) &&\text{outside},\\
+ B(p,q,r)+5s&<2m+s(3+e(p,q,r)) &&\text{inside}.
+\end{align*}
+Thus $s\sum k>(t-2)m+5s\ge(2t+1)s$. Integrality proves the bound. Unless the three splits are distinct and some two colours remain together in all three, the same table passes the tests with $m\ge3s$ and $3s$ in place of $5s$ in the internal inequality. This gives $\sum k>3t-3$, impossible.
+
+For five poles enumerate the ten split labels on the ten edges subject to this last triangle condition. Normalize the first three labels, on $01,02,12$, to $012,034,015$, writing digit strings for sets. Indeed the three distinct partitions have a pair of colours in common on one side. Relabel this pair and the three different third colours, and complement sides as necessary. In this normalization the common pair is $3,4$. The verifier covers the remaining assignments by relabellings and certificates on four or five of the poles. For clarity, the exact test on a chosen subset is as follows. There are signed weights $w_{i,b}$ and numbers $u_{ij}\ge0$ with $\sum w\ge\sum u>0$. For every compatible outside column $(b_i)$ and every compatible internal colouring $(c_{ij})$ respectively check
+\begin{align*}
+ \sum_i w_{i,b_i}&\le\sum_{i<j}u_{ij}[b_i=b_j],\\
+ \sum_{i\ne j}w_{i,c_{ij}}&\le
+ \sum_{i<j}u_{ij}\left(1+\sum_{h\ne i,j}[c_{ih}=c_{jh}]\right).
+\end{align*}
+Compatibility means precisely that the two colours to each third vertex lie together in the prescribed split. Summation gives $t\sum w\le\sum u_{ij} k_{ij}<t\sum u$. The files \file{K23FivePlans} and \file{K23FiveSound} verify coverage and the use of each certificate.
+\end{proof}
+
+\begin{lemma}\label{weight}
+Suppose symmetric nonnegative scores $p$ vanish outside the low graph, are at most $P$, and sum to at most $2P$ on each low triangle. Then $\EE p\le nP/(2(n-1))$.
+\end{lemma}
+\begin{proof}
+Normalize $P=1$, the zero case being immediate. Maximize $\sum_{x,y}b_xb_y p_{xy}$ over probability vectors, with zero diagonal. Choose a maximizer of minimum support. For nonadjacent vertices the objective is affine when their total mass is fixed, so the support is a clique. By Lemma~\ref{poles} it has at most four vertices.
+
+Pad to four with zeros. The polytope $0\le p_e\le1$ with each triangle sum at most two has integral vertices. Indeed put $z_e=1-p_e$ and regard each edge as joining the two triangles that contain it. This gives a new $K_4$ with incident sums at least one. In a component of strictly fractional edges at an extreme point, there must be at least as many tight vertex constraints as fractional edges, or a two-sided perturbation exists. Each tight vertex there has fractional degree at least two. Counting incidences forces a cycle of tight vertices. An even cycle permits an alternating perturbation. A triangle would leave the fourth vertex requiring an integral edge of weight one to a tight vertex already incident with positive fractional edges. This too is impossible.
+
+The integral unit edges are triangle-free and hence bipartite on at most four vertices. The objective is at most $2b(1-b)\le1/2$ for the mass $b$ on one side. Taking the uniform distribution on the original vertices and removing the diagonal gives the result.
+\end{proof}
+
+\section{Transferring the cost of a path}\label{paths}
+We split $C$ into two nonnegative parts $C_{\rm end}$ and $C_{\rm loc}$. Normally $C_{\rm end}=C[k\ge t/2]$. We specify the other cutoffs in Section~\ref{small}.
+
+\begin{lemma}\label{transfer}
+Suppose each pair has a symmetric price $0\le F\le A$ and for distinct $x,y,z$,
+$\min(F_{xy},F_{xz})\le C_{{\rm end},yz}$. Then
+$\EE F\le\EE C_{\rm end}+A/(n-1)$.
+\end{lemma}
+\begin{proof}
+At height $u>0$ form the graph $F\ge u$ with degrees $d_x$. Let $q_x$ count other vertices sharing a neighbour with $x$. On each edge $xy$, $q_x+1\ge d_y$. Average over neighbours and sum, using
+$d_y/d_x+d_x/d_y\ge2$ on each edge. Thus $\sum_x(q_x+1)\ge\sum_x d_x$. Integrate from $0$ to $A$, using the endpoint hypothesis for the $q_x$ terms.
+\end{proof}
+
+\begin{proposition}\label{price}
+For $0\le\lambda\le.375$ and the normal cutoff, the endpoint hypothesis holds with
+\[
+ F=f(a),\qquad f(h)=
+ \begin{cases}\min(5\lambda,1.525-1.25h,2.4-3h),&h\le.75,\\
+ 0,&h>.75.\end{cases}
+\]
+It also holds after any nonnegative decrease of these prices.
+\end{proposition}
+\begin{proof}
+Set $h=\max(a_{xy},a_{xz})\le.75$. Write $a=a_{yz}$. If $a<1$, Lemma~\ref{poles} gives $a\ge2+2/t-2h>1/2$. A common split gives $a\ge3+1/t-2h\ge1.5$. For $1.5\le a\le6$ concavity gives $(a-1)(.75(6-a)+\lambda)\ge5\lambda$. It remains to consider different splits and $a\le1.5$.
+
+For $0\le l\le2.5$, $r\ge0$ and $a\le2$, direct expansion gives
+\begin{equation}\label{plane}
+ C\ge\norm{N_{yz}}^2+(3.25-l+r)a-5.5+l-2r.
+\end{equation}
+For $a\ge1$ use $-a^2\ge-3a+2$ and drop nonnegative terms. For $a<1$ use $V\ge\norm N^2+.75a-3$.
+
+Normalize the two splits to $012,034$. Apply the column calculation with an allowed support for $yz$. This gives 528 branches with 59 representatives under colour permutations and exchange of $y,z$. Put $b=3.25-l+r$. For each representative and allowed internal triple the verifier finds weights $X,Y,Z$, $u,v\ge0$, $l,r$ as above, and a matrix $W$ such that
+\begin{align*}
+ X_i+Y_j+Z_q &\le 2W_{jq}+b[j=q]+u[i=j]+v[i=q],\\
+ B(i,j,q)&\le 2(W_{ij}+W_{qq})+b(1+[i=j])\\
+ &\qquad +u(1+[j=q])+v(1+[i=q]).
+\end{align*}
+The first test is on all remaining outside columns and the second on the chosen internal colours. Consequently $m\le2\langle W,N_{yz}\rangle+ba+(u+v)h$. Use $\norm{N_{yz}-W}^2\ge0$ in \eqref{plane} to obtain
+\[
+ C\ge m+l-2r-\norm W^2-5.5-(u+v)h.
+\]
+The right hand side dominates $\min(1.525-1.25h,2.4-3h)$ at $h=0,1/2,3/4$. These are exactly the endpoints and the breakpoint of the two linear pieces. The three comparisons per witness are verified in \file{K23UniformData}. Linear interpolation completes the proof.
+\end{proof}
+
+\section{Directed transitions at a fixed level}\label{levels}
+On a low pair, in each triple block of $M$ the three differences along a cyclic order are equal by equality of the margins. Let $s,r$ be their absolute values in the two blocks. If a block has trace $q$ and diagonal entries $p_i$, the sum of opposite entries across the edge opposite $i$ is $t-q+2p_i$. Thus the larger entry there is $(t-q+2p_i+s)/2$ for the first block. Applying Lemma~\ref{norm} to the symmetric part (the same support proof applies) and using orthogonality yields
+\begin{equation}\label{skew}
+ V\ge \frac{\norm{M-M^\top}^2}{4t^2}=\frac{3(s^2+r^2)}{2t^2}.
+\end{equation}
+
+\begin{lemma}\label{arc}
+Suppose $xy,xz$ are low with different splits. There are distinct colours $i,j$ such that both matrices $M_{xu}$, $u=y,z$, satisfy
+\[
+ M_{xu}(i,j)-M_{xu}(j,i)\ge t-k_{xy}-k_{xz}.
+\]
+\end{lemma}
+\begin{proof}
+Use the 528 branches of Proposition~\ref{price}. On each one the paired certificate in \file{K23Wedge} selects a single arc $ij$. Put $D(b,c)=[(b,c)=(i,j)]-[(b,c)=(j,i)]$. For the first comparison, weights of total one verify
+\begin{align*}
+ X_p+Y_q+Z_b&\le[p=q]+[p=b]+D(p,q),\\
+ B(p,q,b)&\le 2+[q=b]+[p=b]+D(q,b).
+\end{align*}
+For the second comparison another row of total one uses $D(p,b)$ in both inequalities. The two constant units in the internal test restore the two diagonal augmentations. Summing proves both claims for the same arc.
+\end{proof}
+
+Fix an integer $1\le j<t/2$. Assign weight $w_j=0$ if $k>j$. Otherwise call a block active if its magnitude is at least $t-k-j$. When neither block is active let $w_j=2$, and when both are active let $w_j=0$. With exactly one active block let
+\[
+ w_j=\min(1,Lb/t^2),
+\]
+where $b$ is the smallest entry along its larger cyclic direction. We may replace $b$ by the lower bound $\lceil(2t-2k-j)/2\rceil$, by the formula above. We use this latter choice for $t\ge20$.
+
+\begin{lemma}\label{cycle}
+For either choice, $\EE w_j\le L/(6t)$.
+\end{lemma}
+\begin{proof}
+Form the graph of positive weights, of degrees $d_x$. At a vertex with more than one incident split, Lemma~\ref{arc} forces an active block on every incident edge, necessarily unique. Different splits have cycles with a common directed arc. Two edges with the same split give the same directed triangle: compare both with a different split. Its active triangle meets just one side of the first partition in two colours. The shared arc determines the orientation.
+
+Pairwise arc-intersecting directed triangles have a common arc. Indeed two different ones can be written $abc$ and $abd$ cyclically. A third meeting both but omitting $ab$ would need one of $bc,ca$ and one of $bd,da$. The two choices with a common endpoint have the same head or the same tail, and the other choices require four vertices. For a common arc $i\to l$ the sum of $M_{xy}(i,l)$ over $y\ne x$ is $t^2$ by balance. Consequently the weighted degree is at most $L$. This covers every $x$ with $d_x>L$, by Lemma~\ref{class}.
+
+An edge of weight greater than one has no active block. Every positive neighbour at either end must use its split. The neighbourhoods are disjoint by Lemma~\ref{poles}, since $3j<2t+2$, and belong to one twin class. Hence $d_x+d_y\le L$ on such an edge. Write $r_x$ for the number of these heavier edges at $x$. For $r_x>0$, the quantity $(L-d_x)_+$ dominates the average of $r_y$ over heavy neighbours. Summing and using $r_x/r_y+r_y/r_x\ge2$ gives $\sum_x(L-d_x)_+\ge\sum_x r_x$. Each weighted degree is at most $L-(L-d_x)_++r_x$. The sum is therefore at most $nL$.
+\end{proof}
+
+\subsection{The numerical criterion}
+Let $p$ satisfy Lemma~\ref{weight}. Suppose $\alpha_j\ge0$ and a nonnegative auxiliary weight $U$ with $\EE U\le B_0$ give, on every pair,
+\begin{equation}\label{local}
+ g(d)\le F+p+C_{\rm loc}+\sum_j\alpha_jw_j+U.
+\end{equation}
+Combining \eqref{balance} with Lemmas~\ref{weight}, \ref{transfer} and~\ref{cycle} gives the necessary inequality
+\begin{equation}\label{final}
+ \frac54\le \frac5t+\frac{A}{6t}+
+ \frac{6t+1}{12t}P+\frac{L}{6t}\sum_j\alpha_j+B_0 .
+\end{equation}
+The key feature is that the paths use only the endpoint part of the cost. The local part remains available to control cyclic imbalance.
+
+\section{Five levels for all large degrees}\label{uniform}
+Take $\lambda=.29$, $A=1.45$, $U=0$ and $L=1+3t/2$. We first treat $t\ge42$. Use the five pairs $(h,\beta_h)$
+\[
+ (6,20452),\ (10,15750),\ (14,6924),\ (16,6400),\ (18,25038).
+\]
+Each contributes $\alpha_j=\beta_h/10^5$ at $j=\lfloor ht/40\rfloor$. Write $i=\lfloor40k/t\rfloor$ and $I=i+1$. For $0\le i<40$ take $10^5F=F_i$, $10^5p=P_i$, with
+\[
+ F_i=\begin{cases}\min(145000,152500-3125I,240000-7500I),&i<30,\\0,&i\ge30.\end{cases}
+\]
+For $i\ge40$ both scores vanish. Since $a<I/40$, Proposition~\ref{price} applies. The array lists $P_0,\ldots,P_{39}$ in row order.
+\[
+\begin{array}{rrrrrrrr}
+184872&171069&159235&148744&138347&130833&167775&166097\\
+164138&161897&184875&180572&175988&171122&173475&167297\\
+165338&157847&151763&142772&138250&133822&129488&125247\\
+121100&117047&113088&109222&105450&101772&105688&94697\\
+83800&72997&62288&51672&41150&30722&20388&10147
+\end{array}
+\]
+Set $P=184876/10^5$. By Lemma~\ref{poles}, the three floor indices on a low triangle have sum at least 77. For all $0\le i,j,l<40$ with $i+j+l\ge77$ the array satisfies $P_i+P_j+P_l\le2\cdot184876$.
+
+To verify \eqref{local}, put $S=\lfloor40s/t\rfloor$ and $R'=\lfloor40r/t\rfloor$ on low pairs. Define $W_h=0$ for $h<I$. Otherwise mark each of the two indices $v=S,R'$ satisfying $I+h+v\ge40$. According as the number marked is zero, one or two, put
+\[
+ W_h=3200,\qquad \min(1600,30(80-2I-h)),\qquad 0.
+\]
+We claim $1600w_j\ge W_h$. If $h\ge I$ then $k\le j$. An unmarked block is inactive, since $40s/t<S+1$ and $I+h+S\le39$ give $k+j+s<t$, and likewise for the other block. Thus the test can only overcount active blocks. When just one block is active, the lower bound for $b$, together with $L\ge3t/2$, gives
+\[
+ 1600Lb/t^2\ge1200(2-2k/t-j/t)\ge30(80-2I-h).
+\]
+This proves the claim, including the cases of no or two marks.
+
+Put $G_i=404000\cdot40(40-i)+75000(40-i)^2$. Then $1600\cdot10^5g(d)\le G_i$ on low pairs, by dropping the negative correction and rounding $a$ down. The remaining exact integer tests are
+\begin{align*}
+ G_i &\le1600(F_i+P_i) &&(20\le i<40),\\
+ G_i &\le1600(F_i+P_i)+\sum_h\beta_h W_h+150000(S^2+{R'}^2)
+ &&(0\le i<20).
+\end{align*}
+The second test ranges independently over $0\le S,R'\le40$. The three finite checks in this section are \file{triples}, \file{bounds} and \file{table} in \file{K23GridData}. Equation~\eqref{skew} now gives \eqref{local} since the local cost is available throughout $i<20$. For nonlow pairs $g=0$.
+
+Finally $\sum_h\beta_h=74564$. Multiplying \eqref{final} by $12t\cdot10^5$ would require
+\[
+ 12(125000t-500000)\le184876(6t+1)+2(145000+74564L).
+\]
+The left side exceeds the right by $167052t-6624004>0$ for $t\ge42$. This contradiction closes the infinite range.
+
+\section{The remaining even degrees}\label{small}
+This section specifies the finite calculations used in the proof. The tables consist of witnesses. The verifier checks the inequalities they satisfy, so optimality of a witness is immaterial.
+
+\subsection{Degrees 20 through 40}
+Use the same parameters as in Section~\ref{uniform}, taking $F=f(k/t)$ without rounding. Retain the five levels except at $t=20$, where the six pairs $(j,10^5\alpha_j)$ are
+\[
+ (4,9391),\ (5,8161),\ (6,7201),\ (7,5790),\ (8,40942),\ (9,992).
+\]
+Here is a reproducible procedure for the scalar checks. Set $p_k=0$ outside $1\le k<t$. For $k<t/2$ in this range take the positive part of the maximum over $0\le s,r\le t$ of
+\[
+ g(1-k/t)-F-\sum_j\alpha_jw_j-\frac{3(s^2+r^2)}{2t^2}.
+\]
+For $t/2\le k<t$ use $(g(1-k/t)-F)_+$. Larger witnesses are also valid. It suffices by Lemma~\ref{poles} to take
+\begin{equation}\label{cap}
+ P\ge \max\left\{\max_i p_i,\ \frac12
+ \max_{\substack{1\le i,j,l<t\\i+j+l\ge2t+2}}(p_i+p_j+p_l)\right\}.
+\end{equation}
+The eleven rows of \file{K23Midrange} give $10^5t^2p_i$ and $10^5t^2P$ and pass these comparisons and the strict reverse of \eqref{final}. For example, at $t=20$ the cap is $60815000/(10^5\cdot400)$ and the right side of \eqref{final} is less than $1.216$.
+
+\subsection{The small-degree parameters}
+The margins in \eqref{final} are small near the threshold. We use the exact minimum forward entry $b$ and retain the full local cost. In the following table $K_0$ means $C_{\rm end}=C[k\ge K_0]$ and $P^*=10^5t^2P$. Coefficients run from $j=1$ through $j=t/2-1$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$t$ & $\lambda$ & $L$ & $K_0$ & $P^*$ & $10^4\alpha_j$\\
+\midrule
+6&.405&8&4&1647923&1827,1875\\
+8&.375&10&6&5639000&506,3294,2000\\
+10&.350&13&6&11560000&0,1529,2308,1539\\
+12&.300&15&6&18903520&1246,0,1584,2131,223\\
+14&.300&18&7&27503480&0,2814,937,1557,1962,75\\
+16&.290&25&8&37004480&1137,0,2466,1255,1200,900,300\\
+18&.290&28&9&48296000&0,411,2864,901,1235,1071,913,0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t=16,18$ use Proposition~\ref{price}. The smaller cases have the following base prices, beginning at $k=1$ and continuing with zeros after the last entry. Take $A=5\lambda$.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+$t$ & $1000F$ before increases\\
+\midrule
+6&2025,1305.55,1138.88,916.66,450\\
+8&1875,1374,1160,980,800,590\\
+10&1750,1429,1264,1134,949,720,450,250\\
+12&1500,1457,1281,1142,1017,903,796,537,336\\
+14&1500,1490,1320,1207,1095,993,900,810,580,400,270\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $t=8$ raise $F$ to $1.82$ if $2\le k\le4$ and $k+\max(s,r)\le6$. At $t=6$ write $b^+$ for the largest off-diagonal entry of $M$. Raise $F$ to $1.99$ if $(k=2,\ b^+\le5)$ or $(k=3,\ b^+\le4)$.
+
+\subsection{Endpoint checks for the small degrees}
+Let $k_1,k_2$ be the incident counts and $K$ the endpoint count. When both prices are positive, Lemma~\ref{poles} gives $K\ge\min(t,2t+2-k_1-k_2)\ge K_0$. Common splits give $K\ge3t+1-k_1-k_2$. For $t\ge8$ the latter suffices for $K/t\ge1.5$. At six the corresponding high cutoff is $K=10$, where concavity on $[5/3,6]$ suffices. In the common-split case $K=9$ requires an incident count of five, whose price is only $.45$.
+
+For distinct splits the following are details of the finite tests supplementing Proposition~\ref{price}. All tests use the same outside and internal domains as in Section~\ref{several}. For $t=12,14$ and for some smaller cases retain the slack $\sigma$ in the internal comparison of Proposition~\ref{price}, defined as right side minus left side. Its sign is unrestricted. If both incident counts are at most $j$, the bound becomes
+\[
+ m+l-2r-\norm W^2-5.5+\frac{\sigma-j(u+v)}t .
+\]
+A different row may be used for each level and internal colouring.
+
+For $t=6,8,10$ additional certificates use the raw endpoint matrix $R$. For an internal triple $(i,j,q)$ the term restored in $R$ is at $(i,j)$, whereas the augmented matrix also has a unit at $(q,q)$. The exact conversion is
+\[
+ t^2 C=\norm R^2+2K-1-t^2\{2+(a-2)^2/4\}
+ +\begin{cases}
+ 0,&K<t,\\
+ t^2(a-1)(.75(6-a)+\lambda)+2(t-K),&K\ge t,
+ \end{cases}
+\]
+where $a=K/t$. This follows by cancelling the augmented diagonal entry against the diagonal correction in $C$.
+
+A raw row with parameters $u,v,l\ge0$, slack $h$, and $b=\rho-l$ (where $\rho=24$ for $t=6$ and $\rho=3.75t$ otherwise) checks
+\begin{align*}
+ X_i+Y_j+Z_q&\le W_{jq}+b[j=q]+u[i=j]+v[i=q],\\
+ B(i,j,q)+h&\le W_{ij}+b(1+[i=j])+u(1+[j=q])+v(1+[i=q]).
+\end{align*}
+Thus, if $k_1,k_2\le J$,
+\[
+ \norm R^2+\rho K\ge tm+h+lK-J(u+v)
+ -\sum_{i,j}\max_{z\in\{0,\ldots,t\}}(zW_{ij}-z^2).
+\]
+For $K\ge t$ one may use $lK\ge lt$. For $K<t$ keep $lK$ and compare at the allowed integer values of $K$. In particular the low-count checks use $l\le22$ at $t=8$ and $l\le17.5$ at $t=6$. At eight, the raised price is needed only for two incident counts at most four. On every branch either the raw bound reaches $1.82$, or the bias tests force $k+\max(s,r)\ge7$ on both edges. A bias test is a column inequality as in Lemma~\ref{arc}, using an individual signed difference in place of the shared arc.
+
+At six, one orbit requires a fixed-$K$ test. For each price level take every pair of incident conditions $(J,B_1),(J',B_2)$ that imply this level, where these bound the trace and largest off-diagonal entry. For example the level $1.99$ is the union of $(1,6),(2,5),(3,4)$. Use arrays $U,V'$ with nonnegative off-diagonals and constant nonnegative diagonals $u,v$. The tests are
+\begin{align*}
+ X_i+Y_j+Z_q+l[j=q]&\le W_{jq}+U_{ij}+V'_{iq},\\
+ B(i,j,q)+h+l(1+[i=j])&\le W_{ij}+u+v+U_{jq}+V'_{iq}.
+\end{align*}
+Summing, then subtracting the same entrywise maximum as above, gives a lower bound for $\norm R^2$ with initial term
+\[
+ 6m+h+lK-uJ-vJ'-B_1\sum_{i\ne j}U_{ij}-B_2\sum_{i\ne j}V'_{ij}.
+\]
+Round up to an odd integer because $\norm R^2\equiv\sum R_{ij}=35\pmod2$. The verifier tests $\min(6,14-J-J')\le K\le9$. These comparisons are sufficient for Lemma~\ref{transfer}. The final inequalities are proved in the endpoint modules listed in Section~\ref{audit}.
+
+\subsection{Additional weights}
+Only degrees $6,10,12$ use $U\ne0$. At six use the graphs $k\le j$ for $j=1,2$, marking an edge if $k+\max(s,r)<6-j$. At twelve use $k\le5$ and mark if $k+\max(s,r)\le5$. Each graph is triangle-free by Lemma~\ref{poles}. At either endpoint of a marked edge all incident edges of the graph have the same split, by Lemma~\ref{arc}. Write $S$ for the number of vertices incident with a mark and $M_*$ for the sum of marked degrees. The degrees $d_x$ and marked degrees $r_x$ satisfy $d_x+d_y\le L$ on marked edges. The averaging argument of Lemma~\ref{cycle} gives
+$\sum_{r_x>0}(L-d_x)\ge M_*$. Also
+$\sum r_x^2=\sum_{xy\ {\rm marked}}(r_x+r_y)\le LM_*/2$,
+where edges are counted once. Thus $M_*\le LS/2$. Mantel's theorem away from the $S$ vertices gives
+\[
+ 2|E|\le (n-S)^2/2+2LS-3M_*
+ \le n^2/2-(n/2-2L)S-3M_*.
+\]
+It follows that $v_j=[k\le j]+\eta[\text{marked}]$ has mean at most $n/(2(n-1))$, with $\eta=29/8$ at six and $58/15$ at twelve. Use $U=.04730v_1+.03448v_2$ at six and $U=.0647v_5$ at twelve. Take $B_0$ to be the corresponding linear combination of the mean bounds.
+
+At ten call an edge special if $k\le4$, $k+\max(s,r)<9$, and the maximum off-diagonal entry in either block plus the maximum diagonal entry of the other is less than nine in both orders. Two incident special edges have the same split. The finite check in \file{TenSpecialData} and its application in \file{TenSpecial} exclude distinct splits by forcing one of three inequalities, namely an incident $k+\max(s,r)\ge9$, a joint $k_1+k_2\ge10$, or a sum of entries in the two blocks of at least nine of the kind just excluded. In the last case the entries in normalized labels are $(0,i)$ and $(5,5)$ for $i=1$ or $2$. Hence every nontrivial component lies in a single twin class. It is triangle-free by Lemma~\ref{poles}, so Mantel's theorem on each component gives $U=.1[\text{special}]$ mean at most $B_0=.05L/(6t)$.
+
+\subsection{Checking the local scores}
+For each $1\le k<t$ one may take $p_k$ to dominate the positive part of
+$g(d)-F-C_{\rm loc}-\sum\alpha_j w_j-U$ over all possible matrices and pole colours. Here is an explicit reduction of the enumeration. In each block choose the upper left square $\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)$ with entries in $\{0,\ldots,t\}$. Fill all other entries from the margins $t$, rejecting any negative entry. The last diagonal is $a+b+c+e-t$. Pair two such blocks if their traces sum to $k$. Ordering each block by its diagonal and breaking a tie of the last two diagonal entries by the first row is legitimate by simultaneous permutation of the row and column labels. Both orientations are checked. To maximize the diagonal correction in the energy one may use the largest diagonal of $M$ for $M_{cc}$.
+
+The resulting witnesses satisfy \eqref{cap}. The following strict upper bounds for the right side of \eqref{final} follow by substitution, rounded upwards.
+\[
+\begin{array}{c|rrrrrrr}
+ t&6&8&10&12&14&16&18\\\hline
+ \text{upper bound}&1.2492&1.2347&1.2442&1.2438&1.2424&1.2469&1.2352
+\end{array}
+\]
+Each is less than $5/4$. Together with Sections~\ref{energy}--\ref{uniform} and the affine example this proves Theorem~\ref{main}.
+
+\section{Verification and reproducibility}\label{audit}
+In Lean 4.19.0 the final theorem \file{K23.sharp\_threshold} states
+\[
+ \neg\mathrm{Forced}(4)\ \land\
+ \forall t\in\mathbb N,\quad 6\le t\ \Longrightarrow\ \mathrm{Forced}(t).
+\]
+Here $\mathrm{Forced}(t)$ quantifies over symmetric functions on ordered pairs of vertices of $K_{6t+1}$ taking values in a six-element set. The degree condition excludes the diagonal. The conclusion requires five distinct vertices and all six colours on the specified six edges. There is no hypothesis of transitivity, and no existence assumption on the certificates.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.32\linewidth}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}
+\toprule
+Part of the argument & Selected Lean modules\\
+\midrule
+Support and energy & \file{K23WedgeSupport}, \file{K23NormBarrier}, \file{K23GeneralEnergy}\\
+Three and five poles & \file{K23TriangleData}, \file{K23TriangleShape}, \file{K23FiveConclusion}, \file{K23LowWeights}\\
+Endpoint transfer & \file{K23Transfer}, \file{K23UniformEndpoints}, \file{K23FiniteEndpoints}\\
+Small endpoint cases & \file{K23Endpoints}, \file{EightEndpoint}, \file{TenEndpoint}, \file{TwelveEndpoint}, \file{FourteenEndpoint}\\
+Cycle estimates & \file{K23CyclesGeneral}, \file{K23BlockFlow}, \file{K23ScalarBridge}\\
+All degrees from 20 & \file{K23Midrange}, \file{K23GridData}, \file{K23GridBounds}, \file{K23GridFinal}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From the \file{lean} directory run \file{lake build} and then \file{lake env lean Audit.lean}. The project includes all integer witnesses, with external tables under \file{certificates}. No numerical solver is needed. Some finite checks use \file{native\_decide}, so the trusted base includes the Lean compiler through \file{Lean.ofReduceBool} in addition to the usual axioms of propositional extensionality, classical choice and quotient soundness. The audit reports these dependencies for the final theorem.
+
+\paragraph{Research disclosure.}
+OpenAI Codex was used extensively for mathematical exploration, certificate search, proof development, Lean formalization, and drafting. The proof builds on the earlier structural work cited above. The source, certificate data, and build instructions accompany this manuscript in the
+\href{https://github.com/friedman-max/math}{author's repository}, under problem 811, result \file{rainbow-k23}.
+
+\begin{thebibliography}{9}
+\bibitem{AC}
+M.~Axenovich and F.~C.~Clemen,
+\emph{Rainbow subgraphs in edge-colored complete graphs---answering two questions by Erd\H{o}s and Tuza},
+\href{https://arxiv.org/abs/2209.13867}{arXiv:2209.13867} (2022).
+\bibitem{problem}
+T.~Bloom (ed.),
+\emph{Erd\H{o}s Problems, no.~811},
+\href{https://www.erdosproblems.com/811}{erdosproblems.com/811}.
+\bibitem{prior}
+6l5uar,
+\emph{Sharp thresholds, exact finite-graph certificates, and structural obstructions for Erd\H{o}s problem \#811},
+\href{https://zenodo.org/records/25455766}{version 1.5.0} (2026).
+See also the \href{https://github.com/6l5uar/erdos-811/blob/ded387a96ee321762f722434760ebe228e4675a5/lean/Erdos811/K23m6.lean\#L690-L694}{six-colour theorem in Lean}.
+\bibitem{six}
+QingCaiA,
+\emph{Rainbow bicliques at three colours per matching edge},
+\href{https://github.com/QingCaiA/balanced-six/blob/84d805573034fd261ff286a731ce52a16e60ae95/PAPER.md}{research note and formalization} (2026).
+\bibitem{tutte}
+W.~T.~Tutte, The factorization of linear graphs,
+\emph{J. London Math. Soc.} \textbf{22} (1947), 107--111.
+\end{thebibliography}
+\end{document}
