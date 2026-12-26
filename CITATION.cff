@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the repository for the formalization. For the rainbow K2,3 result, cite the draft manuscript below."
+type: software
+title: "Mathematical research"
+authors:
+  - family-names: Friedman
+    given-names: Max
+repository-code: "https://github.com/friedman-max/math"
+preferred-citation:
+  type: unpublished
+  title: "The sharp threshold for rainbow K2,3 in balanced six-colourings"
+  authors:
+    - family-names: Friedman
+      given-names: Max
+  year: 2026
+  notes: "Draft manuscript dated 26 December 2026."
+  url: "https://github.com/friedman-max/math/blob/main/problems/erdos/811/results/rainbow-k23/paper/main.pdf"

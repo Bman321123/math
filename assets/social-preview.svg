@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Mathematical Research by Max Friedman</title>
+  <desc id="desc">A rainbow complete bipartite graph with two vertices in one part and three in the other. Its six edges have distinct colours.</desc>
+  <rect width="1280" height="640" fill="#f9f6ed"/>
+  <path d="M80 142H1200 M80 499H1200" stroke="#adb9ad" stroke-width="2"/>
+  <g fill="#103c38">
+    <g font-family="Arial, sans-serif" font-size="24">
+      <text x="80" y="108" font-weight="bold" letter-spacing="4">MAX FRIEDMAN</text>
+      <text x="1200" y="108" text-anchor="end" font-family="Consolas, monospace">friedman-max/math</text>
+      <text x="80" y="560">Open problems, manuscripts and formal proofs in Lean 4</text>
+    </g>
+    <g font-family="Georgia, serif" font-size="96" letter-spacing="-4">
+      <text x="74" y="304">Mathematical</text>
+      <text x="74" y="410" font-style="italic">Research</text>
+    </g>
+    <g stroke-width="10">
+      <path d="M785 320L980 191" stroke="#cd4542"/>
+      <path d="M980 191L1175 320" stroke="#ec9129"/>
+      <path d="M785 320H980" stroke="#189582"/>
+      <path d="M980 320H1175" stroke="#3973cc"/>
+      <path d="M785 320L980 449" stroke="#c2408b"/>
+      <path d="M980 449L1175 320" stroke="#7654b8"/>
+    </g>
+    <circle cx="785" cy="320" r="19"/>
+    <circle cx="1175" cy="320" r="19"/>
+    <circle cx="980" cy="191" r="16"/>
+    <circle cx="980" cy="320" r="16"/>
+    <circle cx="980" cy="449" r="16"/>
+  </g>
+</svg>

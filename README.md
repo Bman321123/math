@@ -1,26 +1,23 @@
-# Mathematics
+# Mathematical research · Max Friedman
 
-Research on open problems, organized by problem and individual result. Each result has a stable directory for its statement, manuscript, proof and verification instructions.
+## The sharp threshold for rainbow $K_{2,3}$
 
-## Results
+**The sharp admissible threshold is $t=6$, or 37 vertices.** Colour the edges of the complete graph $K_{6t+1}$ so that every vertex has exactly $t$ incident edges of each of six colours. For every $t\ge 6$, some copy of $K_{2,3}$ has all six edges in different colours.
 
-| Problem | Result | Status | Materials |
-| --- | --- | --- | --- |
-| [Erdős 811](problems/erdos/811/) | [Sharp threshold for rainbow $K_{2,3}$](problems/erdos/811/results/rainbow-k23/) | Lean verified · manuscript draft | [PDF](problems/erdos/811/results/rainbow-k23/paper/main.pdf) · [Theorem](problems/erdos/811/results/rainbow-k23/lean/formal/Rainbow.lean) |
+At $t=4$, colouring pairs of points in the affine plane of order five by direction gives a balanced colouring of $K_{25}$ with no such copy. Odd $t$ are impossible because each colour class is regular on an odd number of vertices and its degree sum must be even.
 
-## Organization
+[6l5uar](https://github.com/6l5uar/erdos-811/blob/ded387a96ee321762f722434760ebe228e4675a5/lean/Erdos811/K23m6.lean#L690-L694) proved unrestricted forcing for $t\ge1048$. [QingCaiA](https://github.com/QingCaiA/balanced-six/blob/84d805573034fd261ff286a731ce52a16e60ae95/PAPER.md#L10-L20) obtained the sharp cutoff with an additional neighbourhood condition. The theorem here allows arbitrary balanced six-colourings, including the 521 even degrees from 6 through 1046.
 
-A problem may have several independently reviewable results. The problem page tracks the scope of each one and explains which questions remain open.
+This settles the $K_{2,3}$ case of [Erdős problem #811](problems/erdos/811/). The general classification remains open.
 
-~~~text
-problems/<collection>/<problem>/
-  README.md
-  results/<result>/
-    README.md
-    paper/
-    lean/
-~~~
+**Lean 4 verified · Manuscript draft.** The formal theorem covers both the counterexample and the upper bound. The finite checks rely on the Lean compiler.
 
-A collection can be a numbered catalogue such as `erdos` or a topic for unnumbered problems. A result may also include supporting computations and data. Build instructions live alongside the result.
+[Read the paper](problems/erdos/811/results/rainbow-k23/paper/main.pdf) · [View the theorem](problems/erdos/811/results/rainbow-k23/lean/formal/Rainbow.lean) · [Verify the proof](problems/erdos/811/results/rainbow-k23/lean/) · [Result and prior work](problems/erdos/811/results/rainbow-k23/)
 
-[Adding a problem or result](CONTRIBUTING.md) · [Problem template](templates/problem.md) · [Result template](templates/result.md)
+## Research index
+
+| Problem | Result | Status |
+| --- | --- | --- |
+| [Erdős #811](problems/erdos/811/) | [Rainbow $K_{2,3}$ in balanced six-colourings](problems/erdos/811/results/rainbow-k23/) | Lean verified · Draft |
+
+[Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md)
