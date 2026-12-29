@@ -1,6 +1,6 @@
 # Counterexamples to the involution-length bound in finite Coxeter groups
 
-**Max Friedman** · [Parent problem](../../) · Manuscript complete · Lean 4 verified ($H_3$)
+**Benjamin Friedman** · [Parent problem](../../) · Manuscript complete · Lean 4 verified ($H_3$)
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean formalization](lean/HartRowleyH3.lean) · [Verification guide](lean/) · [Exact Python check](paper/check.py)
 

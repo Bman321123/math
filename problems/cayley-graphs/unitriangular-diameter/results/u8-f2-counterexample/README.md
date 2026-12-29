@@ -1,6 +1,6 @@
 # The diameter of $U(8, \mathbb{Z}/2\mathbb{Z})$ is $34$, refuting the metacyclic-group conjecture
 
-**Max Friedman** · [Unitriangular diameter](../../) · Manuscript draft · Dual C BFS + partial Lean 4.37.1 verification
+**Benjamin Friedman** · [Unitriangular diameter](../../) · Manuscript draft · Dual C BFS + partial Lean 4.37.1 verification
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean formalization](lean/CayleyPyU8Check.lean) · [Verification guide](lean/)
 
